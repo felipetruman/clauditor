@@ -78,4 +78,24 @@ describe('i18n', () => {
     expect(t('status.noSessions')).toBe('No se encontraron sesiones activas.')
     process.env.LANG = prev
   })
+
+  it('returns PT-BR when locale is pt-br', () => {
+    setLocale('pt-br')
+    expect(t('status.noSessions')).toBe('Nenhuma sessão ativa encontrada.')
+  })
+
+  it('resolves pt_BR.UTF-8 to pt-br bundle', () => {
+    setLocale('pt_BR.UTF-8')
+    expect(t('status.noSessions')).toBe('Nenhuma sessão ativa encontrada.')
+  })
+
+  it('resolves pt-BR to pt-br bundle', () => {
+    setLocale('pt-BR')
+    expect(t('status.noSessions')).toBe('Nenhuma sessão ativa encontrada.')
+  })
+
+  it('resolves bare pt to pt-br bundle (closest match)', () => {
+    setLocale('pt')
+    expect(t('status.noSessions')).toBe('Nenhuma sessão ativa encontrada.')
+  })
 })
